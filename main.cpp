@@ -79,11 +79,169 @@ class Employee{
 vector<Employee*> employee;
 
 void DeleteEmployee(){
+    int select;
 
+    if(employee.empty()){
+        cout << "[-] NO EMPLOYEE'S FOUND!" << endl;
+        return;
+    }
+
+    cout << "==================== DELETE EMPLOYEE =====================" << endl;
+    for(int i = 0; i < employee.size(); i++){
+        cout << "[" << i + 1 << "] " << employee[i]->GetLastname() << endl;
+    }
+
+    while(true){
+        cout << "SELECT: ";
+        cin >> select;
+
+        if(cin.fail()){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "INVALID INPUT!" << endl;
+        } else if (select < 1 || select > employee.size()){
+            cout << "INVALID VALUE!" << endl;
+        } else {
+            break;
+        }
+    }
+
+    int index = select -1;
+    delete employee[index];
+    employee.erase(employee.begin() + index);
+
+    cout << "PLEASE WAIT....." << endl;
+    Sleep(2000);
+    cout << "EMPLOYEE DELETED SUCCESSFULLY!" << endl;
 }
 
 void UpdateEmployee(){
+    int choice, select, age, salary;
+    string firstname, middlename, lastname, contactnumber, position;
 
+    if(employee.empty()){
+        cout << "[-] NO EMPLOYEE'S FOUND!" << endl;
+        Sleep(1500);
+        return;
+    }
+
+    cout << "======================== UPDATE EMPLOYEE INFORMATION =========================" << endl;
+    while(true){
+        for(int i = 0; i < employee.size(); i++){
+            cout << "[" << i + 1 << "] " << employee[i]->GetLastname() << endl; 
+        }
+        cout << "SELECT: ";
+        cin >> select;
+
+        if(cin.fail()){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "INVALID SELECT!" << endl;
+        } else if(select < 1 || select > employee.size()){
+            cout << "INVALID INPUT!" << endl;
+        }  else {
+            break;
+        }
+    }
+
+    int index = select -1;
+    while(true){
+        cout << "[1] UPDATE FIRSTNAME\n[2] UPDATE MIDDLENAME\n[3] UPDATE LASTNAME\n[4] UPDATE CONTACTNUMBER\n[5] UPDATE POSITION\n[6] UPDATE AGE\n[7] UPDATE SALARY\n[8] EXIT" << endl;
+        cout << "CHOICE: ";
+        cin >> choice;
+
+        if(cin.fail()){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "INVALID INPUT!" << endl;
+        } else if(choice < 1 || choice > 8){
+            cout << "INVALID VALUE!" << endl;
+        } else {
+            switch (choice)
+            {
+            case 1:
+                cout << "NEW FIRSTNAME: ";
+                cin.ignore();
+                getline(cin, firstname);
+                employee[index]->SetFirstname(firstname);
+                break;
+            case 2:
+                cout << "NEW MIDDLENAME: ";
+                cin >> middlename;
+                employee[index]->SetMiddlename(middlename);
+                break;
+            case 3:
+                cout << "NEW LASTNAME: ";
+                cin.ignore();
+                getline(cin, lastname);
+                employee[index]->SetLastname(lastname);
+                break;
+            case 4:
+            while(true){
+                cout << "NEW CONTACTNUMBER: ";
+                cin >> contactnumber;
+
+                if(cin.fail()){
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                    cout << "INVALID VALUE!" << endl;
+                } else if(contactnumber.length() != 11){
+                    cout << "11 DIGITS ONLY!" << endl;
+                } else {
+                    employee[index]->SetContactnumber(contactnumber);
+                    break;
+                }
+            } break;
+            case 5:
+                cout << "NEW POSITION: ";
+                cin.ignore();
+                getline(cin, position);
+                employee[index]->SetPosition(position);
+                break;
+            case 6:
+                while(true){
+                cout << "NEW AGE: ";
+                cin >> age;
+
+                if(cin.fail()){
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                    cout << "INVALID AGE!" << endl;
+                } else if(age < 18){
+                    cout << "YOU ARE A MINOR!" << endl;
+                } else if(age > 65){
+                    cout << "YOU ARE A SENIOR!" << endl;
+                } else {
+                    employee[index]->SetAge(age);
+                    break;
+                }
+            } break;
+            case 7:
+                while(true){
+                cout << "NEW SALARY: ";
+                cin >> salary;
+
+                if(cin.fail()){
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                    cout << "INVALID VALUE!" << endl;
+                } else {
+                    employee[index]->SetSalary(salary);
+                    break;
+                }
+            } break;
+            case 8:
+                return;
+            default:
+                break;
+            }
+            cout << "PLEASE WAIT...." << endl;
+            Sleep(1000);
+            cout << "EMPLOYEE INFORMATION SUCCESSFULLY UPDATED!" << endl;
+            Sleep(2000); 
+        }
+        break;
+    }
 }
 
 void ViewEmployee(){
@@ -96,7 +254,7 @@ void ViewEmployee(){
 
     cout << "==================== VIEW EMPLOYEE INFORMATION ====================" << endl;
     for(int i = 0; i < employee.size(); i++){
-        cout << "\nFIRSTNAME      : " << employee[i]->GetFirstname() << endl;
+        cout << "\nFIRSTNAME        : " << employee[i]->GetFirstname() << endl;
         cout << "MIDDLE NAME      : " << employee[i]->GetMiddlename() << endl;
         cout << "LASTNAME         : " << employee[i]->GetLastname() << endl;
         cout << "CONTACT NUMBER   : " << employee[i]->GetContactnumber() << endl;
@@ -123,8 +281,20 @@ void AddEmployee(){
     cin.ignore();
     getline(cin, lastname);
 
-    cout << "CONTACT NUMBER: ";
-    cin >> contactnumber;
+    while(true){
+        cout << "CONTACT NUMBER: ";
+        cin >> contactnumber;
+
+        if(cin.fail()){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "INVALID VALUE!" << endl;
+        } else if(contactnumber.length() != 11){
+            cout << "11 DIGITS ONLY!" << endl;
+        } else {
+            break;
+        }
+    }
 
     cout << "POSITION      : ";
     cin.ignore();
@@ -204,7 +374,7 @@ int main()
                 break;
             case 5:
                 cout << "THANK YOU!" << endl;
-                break;
+                return 0;
             }
         }
     }
